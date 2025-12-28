@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Traffic Test – Cricket + Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+h2{text-align:center;color:#38bdf8}
+.section{padding:15px}
+.box{background:#020617;padding:10px;border-radius:10px;margin-bottom:10px}
+button{padding:8px 12px;border:none;border-radius:6px;background:#22c55e;color:#000}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+</style>
+</head>
+<body>
+
+<h2>🏏 LIVE CRICKET – TRAFFIC TEST (DEMO)</h2>
+<div class="section" id="cricket"></div>
+
+<h2>🎮 OFFLINE GAMES (20)</h2>
+<div class="section game-grid" id="games"></div>
+
+<script>
+// -------- LIVE CRICKET DEMO (10 MATCHES) ----------
+let cricketDiv = document.getElementById("cricket");
+let matches = [];
+
+for(let i=1;i<=10;i++){
+  let score = {run:0,wicket:0,over:0};
+  matches.push(score);
+  cricketDiv.innerHTML += `
+    <div class="box" id="m${i}">
+      <b>Match ${i}</b><br>
+      Score: <span>0/0</span> (0.0)
+    </div>`;
+}
+
+setInterval(()=>{
+  matches.forEach((m,i)=>{
+    m.run += Math.floor(Math.random()*6);
+    if(Math.random()>0.85 && m.wicket<10) m.wicket++;
+    m.over += 0.1;
+    document.querySelector(#m${i+1} span).innerText =
+      ${m.run}/${m.wicket} (${m.over.toFixed(1)});
+  });
+},2000);
+
+// -------- OFFLINE GAMES LIST (20) ----------
+let games = [
+"Snake","Tic Tac Toe","Rock Paper Scissors","Memory Game","Guess Number",
+"Whack A Mole","2048","Pong","Breakout","Flappy Bird",
+"Dice Roll","Math Quiz","Color Match","Reaction Test","Maze",
+"Typing Speed","Sudoku","Chess Demo","Card Flip","Runner"
+];
+
+let gamesDiv = document.getElementById("games");
+games.forEach(g=>{
+  gamesDiv.innerHTML += `
+  <div class="box">
+    <b>${g}</b><br>
+    <button onclick="alert('${g} – offline demo')">Play</button>
+  </div>`;
+});
+</script>
+
+<p style="text-align:center;font-size:12px;color:#94a3b8">
+Demo only • No real money • Traffic test purpose
+</p>
+
+</body>
+</html>
